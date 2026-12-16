@@ -31,7 +31,6 @@ export default defineConfig({
         },
       ],
     },
-    setupFiles: ['.storybook/vitest.setup.ts'],
     // Disable coverage for Storybook tests
     // Storybook tests are for visual/rendering validation, not code coverage
     coverage: {
