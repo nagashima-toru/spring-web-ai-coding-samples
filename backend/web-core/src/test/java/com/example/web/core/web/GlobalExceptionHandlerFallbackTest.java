@@ -23,9 +23,15 @@ class GlobalExceptionHandlerFallbackTest {
     }
 
     @Test
-    void 検証パスの末尾に名前が無い_パス全体の文字列を返す() {
+    void 検証パスの末尾に名前が無い_名前の付いた最後の項目名を返す() {
         assertThat(GlobalExceptionHandler.lastNode(path("create.request", "request", null)))
-                .isEqualTo("create.request");
+                .isEqualTo("request");
+    }
+
+    @Test
+    void 検証パスに名前の付いた項目が無い_固定の項目名を返す() {
+        assertThat(GlobalExceptionHandler.lastNode(path("", null, "")))
+                .isEqualTo(GlobalExceptionHandler.UNNAMED_FIELD);
     }
 
     @Test

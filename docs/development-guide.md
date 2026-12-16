@@ -267,6 +267,7 @@ git push origin <PR のブランチ名>
 | backend 単体テスト / 結合テスト | `backend/{module}/target/surefire-reports/` / `failsafe-reports/` |
 | backend カバレッジ | `backend/{module}/target/site/jacoco/` |
 | backend Checkstyle / SpotBugs | コンソール出力・`backend/{module}/target/` 配下のレポート |
+| backend NullAway（null 安全） | コンパイルのエラー出力（`[NullAway]` で始まる行。レポートファイルは無い） |
 | frontend テスト・カバレッジ | コンソール出力・`frontend/coverage/` |
 | E2E | `frontend/playwright-report/`（`pnpm exec playwright show-report`） |
 
@@ -291,6 +292,7 @@ git push origin <PR のブランチ名>
 
 - カバレッジ閾値（`backend/pom.xml` の `jacoco.coverage.minimum`、`frontend/vitest.config.ts` の `thresholds`）の変更・除外対象の追加
 - Checkstyle / SpotBugs / ESLint の除外設定追加による回避（正当な抑止はユーザー了承後に理由コメント付きで）
+- NullAway の違反を `@SuppressWarnings("NullAway")`・`-Dnullaway.level=WARN`・`@NullMarked` の削除で回避すること（誤検知の抑止はユーザー了承後に理由コメント付きで）
 - テストの削除・`@Disabled`/`.skip` 化・アサーション弱体化による回避
 - 適用済み Flyway マイグレーションファイルの書き換え
 - 生成コード（`generated`）の手修正（API 定義を直して再生成する）
@@ -304,6 +306,7 @@ git push origin <PR のブランチ名>
 | 事象 | 対処 |
 |---|---|
 | 結合テストが `Could not find a valid Docker environment` で失敗 | Docker を起動する。急ぎのビルドは `-DskipITs` |
+| backend のコンパイルが `[NullAway]` のエラーで失敗 | null を取りうる型に `org.jspecify.annotations.Nullable` を付けるか、null を確かめてから使う（coding-standards.md §1.1）。原因を一覧で見たい時だけ `-Dnullaway.level=WARN` で警告に下げて全件を出す |
 | CI の「生成 API クライアントが API 定義と一致しているか確認」が失敗 | `pnpm generate:api` を実行してコミットする |
 | ログインできない（ローカル） | backend を `--spring.profiles.active=local` で起動したか確認する（初期ユーザーは local でだけ投入） |
 | ブラウザで CORS エラー（ローカル） | `application-local.yml` の `app.security.cors.allowed-origins` に frontend のオリジンがあるか確認する |

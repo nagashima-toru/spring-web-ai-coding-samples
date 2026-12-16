@@ -48,6 +48,9 @@ public class GlobalExceptionHandler {
     /** 項目エラーにメッセージが無い時の文言（API 定義で message は必須）。 */
     static final String DEFAULT_FIELD_MESSAGE = "値が正しくありません。";
 
+    /** 検証パスに名前の付いた項目が無い時（クラス単位の検証など）の {@code field}。 */
+    static final String UNNAMED_FIELD = "object";
+
     private final ProblemResponseFactory factory;
 
     /**
@@ -144,7 +147,7 @@ public class GlobalExceptionHandler {
             HttpServletRequest request) {
         List<FieldViolation> errors = ex.getConstraintViolations().stream()
                 .map(violation -> new FieldViolation(lastNode(violation.getPropertyPath()),
-                        violation.getInvalidValue(), violation.getMessage()))
+                        violation.getInvalidValue(), messageOrDefault(violation.getMessage())))
                 .toList();
         return validation(errors, request);
     }
@@ -231,13 +234,19 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).contentType(MediaType.APPLICATION_PROBLEM_JSON).body(body);
     }
 
-    /** 検証パスの末尾の項目名。名前の無いノード（クラス単位の検証など）で終わる時は、パス全体の文字列にする。 */
+    /**
+     * 検証パスのうち、名前の付いた最後の項目名。名前の無いノード（クラス単位の検証など）は飛ばす。
+     * 名前の付いた項目が1つも無い時は {@link #UNNAMED_FIELD} にする。
+     */
     static String lastNode(Path path) {
         String name = null;
         for (Path.Node node : path) {
-            name = node.getName();
+            String current = node.getName();
+            if (current != null && !current.isEmpty()) {
+                name = current;
+            }
         }
-        return name != null ? name : path.toString();
+        return name != null ? name : UNNAMED_FIELD;
     }
 
     /** 引数名。コンパイル時に引数名が残っていない時は、Spring の慣例にそろえて {@code arg{番号}} にする。 */

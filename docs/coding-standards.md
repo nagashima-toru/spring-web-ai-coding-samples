@@ -23,6 +23,7 @@
 - API 定義（openapi.yaml）で必須の項目は null にしない。フレームワークから null が来うる値を必須の項目に入れる時は、代わりの値を決めて入れる（例：`GlobalExceptionHandler` の `field`・`message`。architecture.md §5.2）
 - 検査は NullAway（Error Prone のプラグイン）がコンパイル時に行い、違反はビルドを止める。対象は `@NullMarked` のパッケージの本体のコードだけで、テストコード・web-sample・生成コード（OpenAPI・MyBatis）は対象外（親 POM の maven-compiler-plugin の設定）
 - 新しいパッケージを web-core に作る時は `package-info.java` に `@NullMarked` を付ける。付け忘れると、そのパッケージは検査されない
+- 注釈処理器（spring-boot-configuration-processor など）を足す時は、`backend/pom.xml` の maven-compiler-plugin の `annotationProcessorPaths` に加える。依存に足すだけでは動かない（NullAway の設定で処理器の探し方が変わるため）
 
 ## 2. コメント・Javadoc
 
