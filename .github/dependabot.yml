@@ -23,9 +23,20 @@ updates:
       timezone: Asia/Tokyo
     open-pull-requests-limit: 5
     groups:
-      # 開発依存はまとめて更新する
+      # 版を揃える必要があるパッケージはメジャーも含めて一緒に上げる（先に書いたグループが優先される）
+      storybook:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+          - "eslint-plugin-storybook"
+      playwright:
+        patterns:
+          - "playwright"
+          - "@playwright/*"
+      # 開発依存の minor・patch はまとめて更新する（メジャーは個別 PR で確認する）
       dev-dependencies:
         dependency-type: development
+        update-types: ["minor", "patch"]
     ignore:
       # 非互換なメジャー更新は自動で取り込まない（上げるときは手動で対応する）
       - dependency-name: typescript
