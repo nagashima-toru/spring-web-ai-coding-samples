@@ -3,6 +3,7 @@ package com.example.web.core.web;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.OffsetDateTime;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 /**
  * 共通エラー応答（RFC 9457 Problem Details 形式）。
@@ -23,10 +24,10 @@ public record ProblemResponse(
         String type,
         String title,
         int status,
-        String detail,
+        @Nullable String detail,
         String instance,
         OffsetDateTime timestamp,
-        List<FieldViolation> errors) {
+        @Nullable List<FieldViolation> errors) {
 
     /** 項目ごとの入力エラーを不変コピーとして保持する。 */
     public ProblemResponse {
@@ -40,6 +41,6 @@ public record ProblemResponse(
      * @param rejectedValue 拒否された値
      * @param message エラーメッセージ
      */
-    public record FieldViolation(String field, Object rejectedValue, String message) {
+    public record FieldViolation(String field, @Nullable Object rejectedValue, String message) {
     }
 }
