@@ -10,8 +10,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Path;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.MethodParameter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
@@ -43,6 +45,11 @@ public class GlobalExceptionHandler {
     private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     private static final String VALIDATION_ERROR = "validation-error";
+    /** 項目エラーにメッセージが無い時の文言（API 定義で message は必須）。 */
+    static final String DEFAULT_FIELD_MESSAGE = "値が正しくありません。";
+
+    /** 検証パスに名前の付いた項目が無い時（クラス単位の検証など）の {@code field}。 */
+    static final String UNNAMED_FIELD = "object";
 
     private final ProblemResponseFactory factory;
 
@@ -102,7 +109,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ProblemResponse> handleBodyValidation(MethodArgumentNotValidException ex,
             HttpServletRequest request) {
         List<FieldViolation> errors = ex.getBindingResult().getFieldErrors().stream()
-                .map(error -> new FieldViolation(error.getField(), error.getRejectedValue(), error.getDefaultMessage()))
+                .map(error -> new FieldViolation(error.getField(), error.getRejectedValue(),
+                        messageOrDefault(error.getDefaultMessage())))
                 .toList();
         return validation(errors, request);
     }
@@ -120,9 +128,9 @@ public class GlobalExceptionHandler {
         List<FieldViolation> errors = ex.getParameterValidationResults().stream()
                 .flatMap(result -> result.getResolvableErrors().stream()
                         .map(error -> new FieldViolation(
-                                result.getMethodParameter().getParameterName(),
+                                parameterName(result.getMethodParameter()),
                                 result.getArgument(),
-                                error.getDefaultMessage())))
+                                messageOrDefault(error.getDefaultMessage()))))
                 .toList();
         return validation(errors, request);
     }
@@ -139,7 +147,7 @@ public class GlobalExceptionHandler {
             HttpServletRequest request) {
         List<FieldViolation> errors = ex.getConstraintViolations().stream()
                 .map(violation -> new FieldViolation(lastNode(violation.getPropertyPath()),
-                        violation.getInvalidValue(), violation.getMessage()))
+                        violation.getInvalidValue(), messageOrDefault(violation.getMessage())))
                 .toList();
         return validation(errors, request);
     }
@@ -220,18 +228,36 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).contentType(MediaType.APPLICATION_PROBLEM_JSON).body(body);
     }
 
-    private ResponseEntity<ProblemResponse> respond(HttpStatusCode status, String errorType, String detail,
+    private ResponseEntity<ProblemResponse> respond(HttpStatusCode status, String errorType, @Nullable String detail,
             HttpServletRequest request) {
         ProblemResponse body = factory.create(status, errorType, detail, request.getRequestURI());
         return ResponseEntity.status(status).contentType(MediaType.APPLICATION_PROBLEM_JSON).body(body);
     }
 
-    private static String lastNode(Path path) {
+    /**
+     * 検証パスのうち、名前の付いた最後の項目名。名前の無いノード（クラス単位の検証など）は飛ばす。
+     * 名前の付いた項目が1つも無い時は {@link #UNNAMED_FIELD} にする。
+     */
+    static String lastNode(Path path) {
         String name = null;
         for (Path.Node node : path) {
-            name = node.getName();
+            String current = node.getName();
+            if (current != null && !current.isEmpty()) {
+                name = current;
+            }
         }
-        return name;
+        return name != null ? name : UNNAMED_FIELD;
+    }
+
+    /** 引数名。コンパイル時に引数名が残っていない時は、Spring の慣例にそろえて {@code arg{番号}} にする。 */
+    static String parameterName(MethodParameter parameter) {
+        String name = parameter.getParameterName();
+        return name != null ? name : "arg" + parameter.getParameterIndex();
+    }
+
+    /** 項目エラーのメッセージ。API 定義で必須のため、メッセージが無い時は既定の文言にする。 */
+    static String messageOrDefault(@Nullable String message) {
+        return message != null ? message : DEFAULT_FIELD_MESSAGE;
     }
 
     private static String uri(HttpServletRequest request) {

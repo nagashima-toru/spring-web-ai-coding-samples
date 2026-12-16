@@ -1,5 +1,7 @@
 package com.example.web.core.logging;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * ログ出力前に利用者入力を無害化するユーティリティ（ログインジェクション対策）。
  *
@@ -17,7 +19,7 @@ public final class LogSanitizer {
      * @param input 無害化する文字列（null 可）
      * @return 無害化した文字列。null の場合は {@code "null"}
      */
-    public static String sanitize(String input) {
+    public static String sanitize(@Nullable String input) {
         if (input == null) {
             return "null";
         }

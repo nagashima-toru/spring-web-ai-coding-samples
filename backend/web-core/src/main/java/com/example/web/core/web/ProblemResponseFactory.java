@@ -4,6 +4,7 @@ import com.example.web.core.web.ProblemResponse.FieldViolation;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpStatusCode;
 
 /**
@@ -37,7 +38,8 @@ public class ProblemResponseFactory {
      * @param instance リクエスト URI
      * @return エラー応答
      */
-    public ProblemResponse create(HttpStatusCode status, String errorType, String detail, String instance) {
+    public ProblemResponse create(HttpStatusCode status, String errorType, @Nullable String detail,
+            String instance) {
         return create(status, errorType, detail, instance, null);
     }
 
@@ -51,8 +53,8 @@ public class ProblemResponseFactory {
      * @param errors 項目ごとの入力エラー（無ければ null）
      * @return エラー応答
      */
-    public ProblemResponse create(HttpStatusCode status, String errorType, String detail, String instance,
-            List<FieldViolation> errors) {
+    public ProblemResponse create(HttpStatusCode status, String errorType, @Nullable String detail,
+            String instance, @Nullable List<FieldViolation> errors) {
         return new ProblemResponse(
                 typeBaseUri + "/" + errorType,
                 reasonPhrase(status),
