@@ -8,12 +8,21 @@
 - **Java 25 の標準機能を使う**: 値オブジェクト・DTO は `record`、不変コレクションは `List.of()` / `List.copyOf()`、`switch` 式・パターンマッチを使う
 - インデントはスペース4、1行120文字以内、ファイルは UTF-8 / LF
 - `var` はローカル変数で右辺から型が自明な場合のみ使用可
-- null を返さない。「無い」は `Optional` / 空コレクションで表現する
+- null を返さない。「無い」は `Optional` / 空コレクションで表現する。null を取りうる型は `@Nullable` を明示（§1.1）
 - フィールドインジェクション禁止。**コンストラクタインジェクション**のみ（`@Autowired` 省略）
 - Lombok は使わない（record とコンストラクタで足りる）
 - ユーティリティクラスは `final` ＋ private コンストラクタ
 - 現在時刻は `Clock` Bean から取る（`LocalDateTime.now()` を直接呼ばない。テストで固定するため）
 - マジックナンバー・リテラル直書き禁止。定数または `@ConfigurationProperties` へ外部化する
+
+### 1.1 null 安全（JSpecify・NullAway）
+
+- **web-core の全パッケージに `@NullMarked` を付ける**（`package-info.java`）。印の付いたパッケージでは、注釈の無い型は null を許さない
+- null を取りうる引数・戻り値・フィールド・record の項目には **`org.jspecify.annotations.Nullable`** を付ける。`org.springframework.lang.Nullable` は Spring Framework 7 で非推奨のため使わない
+- 注釈は型に付く（TYPE_USE）。戻り値は `public @Nullable String find()`、record の項目は `record R(@Nullable String detail)` と書く
+- API 定義（openapi.yaml）で必須の項目は null にしない。フレームワークから null が来うる値を必須の項目に入れる時は、代わりの値を決めて入れる（例：`GlobalExceptionHandler` の `field`・`message`。architecture.md §5.2）
+- 検査は NullAway（Error Prone のプラグイン）がコンパイル時に行い、違反はビルドを止める。対象は `@NullMarked` のパッケージの本体のコードだけで、テストコード・web-sample・生成コード（OpenAPI・MyBatis）は対象外（親 POM の maven-compiler-plugin の設定）
+- 新しいパッケージを web-core に作る時は `package-info.java` に `@NullMarked` を付ける。付け忘れると、そのパッケージは検査されない
 
 ## 2. コメント・Javadoc
 

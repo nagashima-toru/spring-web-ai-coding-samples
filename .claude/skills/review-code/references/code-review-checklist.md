@@ -19,6 +19,7 @@
 - [ ] Flyway は新規ファイルの追加だけ
 - [ ] ログに利用者入力を出す所で `LogSanitizer` を使い、個人情報・トークンを出していない
 - [ ] Javadoc（日本語）がある。コメントは「なぜ」を書いている
+- [ ] web-core の新しいパッケージに `@NullMarked` の `package-info.java` がある。null を取りうる型に `org.jspecify.annotations.Nullable` を付け、API 定義で必須の項目に null を入れていない（coding-standards.md §1.1）
 
 ## frontend
 

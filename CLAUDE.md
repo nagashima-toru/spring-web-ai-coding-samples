@@ -72,6 +72,7 @@ pnpm test:e2e                     # backend を local プロファイルで起�
 ## 規約サマリ
 
 - ドキュメント・コミットメッセージは日本語。テストメソッド名は日本語（条件＿期待結果）
+- null 安全: web-core は `@NullMarked`。null を取りうる型に `org.jspecify.annotations.Nullable` を付ける（NullAway がビルドで検査。docs/coding-standards.md §1.1）
 - ブランチ: GitHub Flow（main + feature、PR必須。テンプレートのチェック欄を埋める）
 
 <!-- ai-harness:begin v1 -->
