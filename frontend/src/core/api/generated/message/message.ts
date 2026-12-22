@@ -83,9 +83,10 @@ export const getAllMessages = (
 
 
 export const getGetAllMessagesQueryKey = (params?: GetAllMessagesParams,) => {
-    return [
+    const queryKey = [
     `/api/messages`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getAllMessages>>, BadRequestResponse | UnauthorizedResponse>;
     }
 
 
@@ -104,7 +105,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAllMessages>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAllMessages>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllMessages>>, TError> }
 }
 
 export type GetAllMessagesQueryResult = NonNullable<Awaited<ReturnType<typeof getAllMessages>>>
@@ -124,7 +125,7 @@ export function useGetAllMessages<TData = Awaited<ReturnType<typeof getAllMessag
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllMessages>>, TError> }
 /**
  * すべてのメッセージを取得します。ページネーションに対応しています。
  * @summary メッセージ一覧取得
@@ -138,7 +139,7 @@ export function useGetAllMessages<TData = Awaited<ReturnType<typeof getAllMessag
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllMessages>>, TError> }
 /**
  * すべてのメッセージを取得します。ページネーションに対応しています。
  * @summary メッセージ一覧取得
@@ -146,7 +147,7 @@ export function useGetAllMessages<TData = Awaited<ReturnType<typeof getAllMessag
 export function useGetAllMessages<TData = Awaited<ReturnType<typeof getAllMessages>>, TError = BadRequestResponse | UnauthorizedResponse>(
  params?: GetAllMessagesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllMessages>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllMessages>>, TError> }
 /**
  * すべてのメッセージを取得します。ページネーションに対応しています。
  * @summary メッセージ一覧取得
@@ -154,11 +155,11 @@ export function useGetAllMessages<TData = Awaited<ReturnType<typeof getAllMessag
 export function useGetAllMessages<TData = Awaited<ReturnType<typeof getAllMessages>>, TError = BadRequestResponse | UnauthorizedResponse>(
  params?: GetAllMessagesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllMessages>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllMessages>>, TError> } {
 
   const queryOptions = getGetAllMessagesQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllMessages>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -257,9 +258,10 @@ export const getMessageById = (
 
 
 export const getGetMessageByIdQueryKey = (id: number,) => {
-    return [
+    const queryKey = [
     `/api/messages/${id}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getMessageById>>, UnauthorizedResponse | NotFoundResponse>;
     }
 
 
@@ -278,7 +280,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMessageById>>, TError> }
 }
 
 export type GetMessageByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getMessageById>>>
@@ -298,7 +300,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMessageById>>, TError> }
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
@@ -312,7 +314,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMessageById>>, TError> }
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
@@ -320,7 +322,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
 export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageById>>, TError = UnauthorizedResponse | NotFoundResponse>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMessageById>>, TError> }
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
@@ -328,11 +330,11 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
 export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageById>>, TError = UnauthorizedResponse | NotFoundResponse>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMessageById>>, TError> } {
 
   const queryOptions = getGetMessageByIdQueryOptions(id,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getMessageById>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
