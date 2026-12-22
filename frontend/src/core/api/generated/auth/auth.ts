@@ -286,9 +286,10 @@ export const getCurrentUser = (
 
 
 export const getGetCurrentUserQueryKey = () => {
-    return [
+    const queryKey = [
     `/api/users/me`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getCurrentUser>>, UnauthorizedResponse>;
     }
 
 
@@ -307,7 +308,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCurrentUser>>, TError> }
 }
 
 export type GetCurrentUserQueryResult = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>
@@ -328,7 +329,7 @@ export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUs
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCurrentUser>>, TError> }
 /**
  * 現在ログイン中のユーザー情報を取得します。
  * レスポンスにはユーザー名とロール情報が含まれます。
@@ -343,7 +344,7 @@ export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUs
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCurrentUser>>, TError> }
 /**
  * 現在ログイン中のユーザー情報を取得します。
  * レスポンスにはユーザー名とロール情報が含まれます。
@@ -352,7 +353,7 @@ export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUs
 export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = UnauthorizedResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCurrentUser>>, TError> }
 /**
  * 現在ログイン中のユーザー情報を取得します。
  * レスポンスにはユーザー名とロール情報が含まれます。
@@ -361,11 +362,11 @@ export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUs
 export function useGetCurrentUser<TData = Awaited<ReturnType<typeof getCurrentUser>>, TError = UnauthorizedResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCurrentUser>>, TError> } {
 
   const queryOptions = getGetCurrentUserQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getCurrentUser>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
