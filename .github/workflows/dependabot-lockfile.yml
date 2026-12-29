@@ -1,8 +1,9 @@
 # Dependabot の frontend の PR で pnpm-lock.yaml の overrides が落ちていた時に、pnpm 9 で lockfile を再生成して PR のブランチに push し、CI を起動し直す
 name: Dependabot lockfile 補正
 
+# 公開リポジトリでは pull_request_target が既定で止められるので使わない（Dependabot の PR は同じリポジトリのブランチなので、pull_request でも permissions で書き込める）
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - frontend/package.json
