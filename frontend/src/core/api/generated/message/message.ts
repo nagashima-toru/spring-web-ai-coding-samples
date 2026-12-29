@@ -241,6 +241,7 @@ export const useCreateMessage = <TError = BadRequestResponse | UnauthorizedRespo
     /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
+ * @param id メッセージID
  */
 export const getMessageById = (
     id: number,
@@ -290,6 +291,7 @@ export type GetMessageByIdQueryError = UnauthorizedResponse | NotFoundResponse
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
+ * @param id メッセージID
  */
 export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageById>>, TError = UnauthorizedResponse | NotFoundResponse>(
  id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData>> & Pick<
@@ -304,6 +306,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
+ * @param id メッセージID
  */
 export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageById>>, TError = UnauthorizedResponse | NotFoundResponse>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData>> & Pick<
@@ -318,6 +321,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
+ * @param id メッセージID
  */
 export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageById>>, TError = UnauthorizedResponse | NotFoundResponse>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -326,6 +330,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
 /**
  * IDでメッセージを取得します
  * @summary メッセージ取得
+ * @param id メッセージID
  */
 export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageById>>, TError = UnauthorizedResponse | NotFoundResponse>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMessageById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
@@ -347,6 +352,7 @@ export function useGetMessageById<TData = Awaited<ReturnType<typeof getMessageBy
 /**
  * 既存のメッセージを更新します
  * @summary メッセージ更新
+ * @param id メッセージID
  */
 export const updateMessage = (
     id: number,
@@ -398,7 +404,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateMessageMutationResult = NonNullable<Awaited<ReturnType<typeof updateMessage>>>
     export type UpdateMessageMutationBody = MessageRequest
     export type UpdateMessageMutationError = BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse
-    export type UpdateMessageMutationVariables = {id: number;data: MessageRequest}
+    export type UpdateMessageMutationVariables = {
+/** メッセージID */
+id: number;data: MessageRequest}
 
     /**
  * 既存のメッセージを更新します
@@ -417,6 +425,7 @@ export const useUpdateMessage = <TError = BadRequestResponse | UnauthorizedRespo
     /**
  * メッセージを削除します
  * @summary メッセージ削除
+ * @param id メッセージID
  */
 export const deleteMessage = (
     id: number,
@@ -465,7 +474,9 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type DeleteMessageMutationResult = NonNullable<Awaited<ReturnType<typeof deleteMessage>>>
 
     export type DeleteMessageMutationError = UnauthorizedResponse | ForbiddenResponse | NotFoundResponse
-    export type DeleteMessageMutationVariables = {id: number}
+    export type DeleteMessageMutationVariables = {
+/** メッセージID */
+id: number}
 
     /**
  * メッセージを削除します
