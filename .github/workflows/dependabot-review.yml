@@ -34,7 +34,7 @@ jobs:
       - name: AI による影響確認
         id: claude
         continue-on-error: true
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@v1.0.298
         env:
           GH_TOKEN: ${{ github.token }}
         with:
